@@ -1,13 +1,22 @@
+import { useCart } from "@/context/CartContext";
 import { Product } from "@/data/types/Product";
 import React from "react";
-import { View, Text, Image, StyleSheet } from "react-native";
+import { View, Text, Image, StyleSheet, Button } from "react-native";
 
 export default function ProductCard({ product }: { product: Product }) {
+  
+  const {addToCart}= useCart();
+  
+  
   return (
     <View style={styles.card}>
      
       <Text style={styles.name}>{product.productName}</Text>
       <Text style={styles.price}>R{product.productPrice}</Text>
+      <Button
+      title="Add to Cart"
+      onPress={() => addToCart(product)}
+      />
     </View>
   );
 }

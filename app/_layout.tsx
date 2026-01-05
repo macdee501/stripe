@@ -1,4 +1,5 @@
 import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { CartProvider } from "@/context/CartContext";
 import { Stack, useRouter } from "expo-router";
 import { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
@@ -42,10 +43,11 @@ export default function RootLayout() {
 
   return (
   <AuthProvider>
+    <CartProvider>
     <AuthGate>
-
-  <Stack />
+      <Stack />
     </AuthGate>
+    </CartProvider>
   </AuthProvider>
   );
 }
