@@ -14,7 +14,7 @@ function AuthGate({ children }: { children: React.ReactNode })
         { 
           if (user) 
             { 
-              router.replace("/dashboard"); 
+              router.replace("/(tabs)"); 
             } 
             else 
               { 
