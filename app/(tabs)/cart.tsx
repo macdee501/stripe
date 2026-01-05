@@ -1,4 +1,5 @@
 // app/(tabs)/cart.tsx
+import PaymentButton from "@/components/PaymentButton";
 import { useCart } from "@/context/CartContext";
 import React from "react";
 import { View, Text, FlatList, Button, StyleSheet } from "react-native";
@@ -41,6 +42,7 @@ export default function CartScreen() {
           />
           <Text style={styles.total}>Total: R{total}</Text>
           <Button title="Clear Cart" onPress={clearCart} />
+            <PaymentButton/>
         </>
       )}
     </View>
